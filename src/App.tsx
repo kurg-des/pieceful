@@ -3,6 +3,9 @@ import PuzzlePage, { type Puzzle } from "./PuzzlePage";
 import PencilArrow from "./PencilArrow";
 import { nature, animals, people } from "./artworks";
 
+// Previews are hosted with the site (public/art) so the wall loads fast and never waits on a museum server.
+const asset = (path: string) => import.meta.env.BASE_URL + path;
+
 
 const PER_PAGE = 6;
 const LAYOUTS: Record<number, number[][][]> = {
@@ -99,7 +102,7 @@ export default function App() {
   return (
     <div className="page">
       <header className="top">
-        <a href={import.meta.env.BASE_URL} className="logo"><span className="logo-dot" />pieceful</a>
+        <a href={import.meta.env.BASE_URL} className="logo" aria-label="pieceful, home"><span className="logo-mark" /></a>
         {themeSwitch}
       </header>
 
@@ -117,7 +120,7 @@ export default function App() {
               aria-pressed={c.name === category}
               onClick={() => { setCategory(c.name); setPage(0); }}
             >
-              <img src={c.items[0].small} alt="" loading="lazy" />
+              <img src={asset(c.items[0].small)} alt="" loading="lazy" />
               <span className="spine-label">
                 <svg aria-hidden="true" viewBox="0 0 20 20" className="icon"><path d="M10 4v11m-4.5-4.5L10 15l4.5-4.5" /></svg>
                 {c.name}
@@ -148,7 +151,7 @@ export default function App() {
           <div className="wall-grid" key={`${category}-${page}`} style={n <= 3 ? { gridTemplateRows: "minmax(0, 1fr)" } : undefined}>
             {visible.map((p, i) => (
               <button type="button" key={`${p.id}-${i}`} className="wall-tile" onClick={() => setPlaying(p)} style={{ animationDelay: `${i * 50}ms`, gridColumn: `span ${spanOf(i)}` }}>
-                <img src={p.thumb} alt={`${p.title} by ${p.artist}`} loading="lazy" />
+                <img src={asset(p.thumb)} alt={`${p.title} by ${p.artist}`} loading="lazy" />
                 <span className="wall-caption"><strong>{p.title}</strong><span>{p.artist} · {p.museum}</span></span>
               </button>
             ))}
@@ -170,7 +173,7 @@ export default function App() {
 
       <footer className="foot">
         <span>pieceful</span>
-        <span>Artwork courtesy of public-domain museum collections</span>
+        <span>Artwork courtesy of the museums credited on each painting</span>
       </footer>
 
       {open && (
