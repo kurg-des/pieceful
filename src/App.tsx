@@ -99,7 +99,7 @@ export default function App() {
   return (
     <div className="page">
       <header className="top">
-        <a href="/" className="logo"><span className="logo-dot" />pieceful</a>
+        <a href={import.meta.env.BASE_URL} className="logo"><span className="logo-dot" />pieceful</a>
         {themeSwitch}
       </header>
 

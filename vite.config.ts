@@ -5,6 +5,8 @@ import path from "node:path";
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  // Sub-path the site is served from: "/" on your own domain, "/<repo>/" on GitHub Pages (set by the deploy workflow).
+  base: process.env.BASE_PATH || "/",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
