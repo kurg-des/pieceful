@@ -1,58 +1,77 @@
-# pieceful
+# pieceful 🧩
 
-Great paintings from the world's museums, turned into jigsaw puzzles 🧩
-React 19 + Vite + TypeScript. 
+Great paintings from the world's museums, turned into jigsaw puzzles you can take your time with.
 
-## Run locally
+**Play it:** https://kurg-des.github.io/pieceful/
+
+![A landscape painting being assembled as a jigsaw puzzle, one piece still to place](docs/screenshot.webp)
+
+128 paintings, curated by a human (Lana Kurg), from the Art Institute of Chicago, the Cleveland Museum of Art,
+The Met, the National Gallery in London, the Yale Center for British Art and the Rijksmuseum (via Europeana).
+Pick a painting, choose 12, 24 or 48 pieces, and put it back together.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 22 (or 20.19+).
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
+npm run dev        # opens on http://localhost:5173
 ```
 
-## Build for production
+## Publish
+
+Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`).
+
+To host it somewhere else, build it and upload the `dist/` folder to any static host
+(Cloudflare Pages, Netlify, Vercel, or your own server):
 
 ```bash
-npm run build      # outputs static files to dist/
-npm run preview    # serve dist/ locally to check
+npm run build      # static site in dist/
+npm run preview    # check the build locally
 ```
 
-`dist/` is a plain static site. Upload it to any static host (Netlify, Vercel, Cloudflare Pages,
-GitHub Pages, or any server running nginx/Apache) and point your domain at it.
+For a custom domain on GitHub Pages, put the domain in `public/CNAME` and point the domain's DNS at GitHub.
+The workflow then builds the site for the domain root instead of `/pieceful/`.
 
-## Project layout
+## How it's built
 
-- `src/App.tsx`: home page: category spines, gallery wall, artwork data
-- `src/PuzzlePage.tsx`: the jigsaw game (piece generation, drag & snap, toolbar)
-- `src/PencilArrow.tsx`: hand-drawn arrow used for paging / "Next puzzle"
-- `src/index.css`: all styles and light/dark theme tokens
-- `public/favicon.svg`: site icon
+React 19, TypeScript and Vite. No backend, no database, no tracking: just static files.
 
-## Artworks
+- `src/App.tsx`: home page (category strips, gallery wall, painting sheet)
+- `src/PuzzlePage.tsx`: the puzzle (piece shapes, drag and snap, difficulty, preview, edges)
+- `src/artworks.ts`: the list of paintings
+- `src/index.css`: all styles, including the light and dark themes
+- `src/assets/logo.svg`, `public/favicon.svg`: logo and browser-tab icon
+- `public/art/`: small previews of every painting for the wall
+- `scripts/make-previews.py`: makes those previews
 
-128 paintings, curated by human (Lana Kurg) served directly by the museums' own image services. Most are public domain.
-The list lives in `src/artworks.ts`. Each entry has the title, artist, date, museum, a link to the painting's
-page in the museum's online collection, the puzzle image and the preview path (`thumb`, `small`):
+## Adding a painting
 
-| Museum | Puzzle image (`image`), loaded from the museum |
-| --- | --- |
-| Art Institute of Chicago | IIIF, 1686px wide |
-| Cleveland Museum of Art | open-access web JPEG (~1000px) |
-| The Metropolitan Museum of Art | original (2–5 MB) |
-| The National Gallery, London | page image `?width=1600` |
-| Yale Center for British Art | IIIF, 1686px wide |
-| Rijksmuseum, via Europeana | the Rijksmuseum's own image (`=w1686`); the link goes to the Europeana record |
+1. Copy an entry in `src/artworks.ts` and fill it in from the museum's collection page or API:
+   title, artist, date, museum, `url` (the painting's page), `image` (a large image for the puzzle),
+   and `thumb` / `small` set to `art/<id>.webp`.
+2. Make its preview: `python3 scripts/make-previews.py` (needs `pip install pillow`).
 
-Wall tiles and category strips don't load from the museums: they use small WebP copies (720px, ~35 KB each) in
-`public/art/`, so the wall stays fast and never waits on a museum server. To make previews for new paintings, run
-`python3 scripts/make-previews.py`. Only the puzzle itself loads the full image from the museum.
+Museum APIs: Art Institute of Chicago (api.artic.edu), Cleveland (openaccess-api.clevelandart.org),
+The Met (collectionapi.metmuseum.org), National Gallery (data.ng.ac.uk),
+Yale Center for British Art (manifests.collections.yale.edu), Europeana (api.europeana.eu, free key at pro.europeana.eu).
 
-Notes:
-- AIC's IIIF server caches only certain widths (200, 400, 843, 1686). Stick to those; other sizes can fail under load.
-- The Met's web-large files are too small for a puzzle, so the puzzle loads the original. To make puzzles load faster,
-  resize those originals and host them yourself in `public/art/`.
+Tips:
+- The Art Institute's image server only caches some widths (200, 400, 843, 1686). Use one of those.
+- The wall never loads from museum servers, only the puzzle does. If a museum image can't be loaded,
+  the puzzle uses the site's own preview instead, so it can always be played.
 
-To add a painting: copy an entry in `src/artworks.ts` and fill in the fields from the museum's collection page or API
-(AIC: api.artic.edu, Cleveland: openaccess-api.clevelandart.org, Met: collectionapi.metmuseum.org,
-National Gallery: data.ng.ac.uk, YCBA: manifests.collections.yale.edu/ycba/obj/<id>,
-Europeana: api.europeana.eu, free API key from pro.europeana.eu).
+## Images and licences
+
+The paintings are in the public domain. The photographs of them come from each museum, and every painting links back
+to its page there.
+
+- Art Institute of Chicago, Cleveland Museum of Art, The Met, Yale Center for British Art, Rijksmuseum:
+  public domain (CC0 or Public Domain Mark).
+- The National Gallery, London: images © The National Gallery, London, licensed
+  [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). They may only be used non-commercially,
+  unaltered, and credited to the gallery. If pieceful ever becomes paid, these images have to be removed or
+  licensed from the gallery.
+
+pieceful is a non-commercial project.
