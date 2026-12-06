@@ -30,9 +30,7 @@ GitHub Pages, or any server running nginx/Apache) and point your domain at it.
 
 ## Artworks
 
-128 paintings, served directly by the museums' own image services. Most are public domain; the National Gallery's
-images are licensed CC BY-NC-ND 4.0 (© The National Gallery, London), so the site must stay non-commercial and
-show the paintings unaltered, crediting the gallery (each entry links back to its page).
+128 paintings, curated by human (Lana Kurg) served directly by the museums' own image services. Most are public domain.
 The list lives in `src/artworks.ts`. Each entry has the title, artist, date, museum, a link to the painting's
 page in the museum's online collection, the puzzle image and the preview path (`thumb`, `small`):
 
