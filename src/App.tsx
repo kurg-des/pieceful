@@ -92,6 +92,7 @@ export default function App() {
       <PuzzlePage
         puzzle={playing}
         src={playing.image}
+        fallback={asset(playing.thumb)}
         onBack={() => setPlaying(null)}
         onNext={next ? () => setPlaying(next) : undefined}
         themeSwitch={themeSwitch}
@@ -102,7 +103,7 @@ export default function App() {
   return (
     <div className="page">
       <header className="top">
-        <a href={import.meta.env.BASE_URL} className="logo"><span className="logo-mark" aria-hidden="true" />pieceful</a>
+        <a href={import.meta.env.BASE_URL} className="logo" aria-label="pieceful — home"><span className="logo-mark" aria-hidden="true" /></a>
         {themeSwitch}
       </header>
 

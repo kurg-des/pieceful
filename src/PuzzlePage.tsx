@@ -159,7 +159,10 @@ const I = {
 };
 const Ico = ({ d }: { d: ReactNode }) => <svg aria-hidden="true" viewBox="0 0 20 20" className="icon">{d}</svg>;
 
-export default function PuzzlePage({ puzzle, src, onBack, onNext, themeSwitch }: { puzzle: Puzzle; src: string; onBack: () => void; onNext?: () => void; themeSwitch: ReactNode }) {
+export default function PuzzlePage({ puzzle, src: fullSrc, fallback, onBack, onNext, themeSwitch }: { puzzle: Puzzle; src: string; fallback?: string; onBack: () => void; onNext?: () => void; themeSwitch: ReactNode }) {
+  // If the museum's full image can't be loaded, play with the site's own copy instead.
+  const [failed, setFailed] = useState<string | null>(null);
+  const src = failed === fullSrc && fallback ? fallback : fullSrc;
   const [level, setLevel] = useState<Level>("medium");
   const [geo, setGeo] = useState<Geo | null>(null);
   const [pieces, setPieces] = useState<Piece[]>([]);
@@ -216,7 +219,10 @@ export default function PuzzlePage({ puzzle, src, onBack, onNext, themeSwitch }:
       setPieces(makePieces(level, next));
       setConfirmRestart(false);
     };
-    im.onerror = im.onload as () => void;
+    im.onerror = () => {
+      if (fallback && src !== fallback) setFailed(fullSrc);
+      else (im.onload as () => void)();
+    };
     im.src = src;
     return () => { alive = false; };
   }, [src]); // eslint-disable-line
