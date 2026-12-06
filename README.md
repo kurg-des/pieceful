@@ -1,7 +1,7 @@
 # pieceful
 
-Great paintings from the world's museums, turned into jigsaw puzzles.
-React 19 + Vite + TypeScript. Rebuilt from the Figma Make prototype, minus Figma's hosting plugins.
+Great paintings from the world's museums, turned into jigsaw puzzles 🧩
+React 19 + Vite + TypeScript. 
 
 ## Run locally
 
