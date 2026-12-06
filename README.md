@@ -30,7 +30,9 @@ GitHub Pages, or any server running nginx/Apache) and point your domain at it.
 
 ## Artworks
 
-All 54 paintings are public domain and are served directly by the museums' open-access image services.
+97 paintings, served directly by the museums' own image services. Most are public domain; the National Gallery's
+images are licensed CC BY-NC-ND 4.0 (© The National Gallery, London), so the site must stay non-commercial and
+show the paintings unaltered, crediting the gallery (each entry links back to its page).
 The list lives in `src/artworks.ts`. Each entry has the title, artist, date, museum, a link to the painting's
 page in the museum's online collection, and three image sizes:
 
@@ -39,6 +41,8 @@ page in the museum's online collection, and three image sizes:
 | Art Institute of Chicago | IIIF, 1686px wide | IIIF, 843px | IIIF, 400px |
 | Cleveland Museum of Art | open-access web JPEG (~1000px) | same | same |
 | The Metropolitan Museum of Art | original (2–5 MB) | web-large | web-large |
+| The National Gallery, London | page image `?width=1600` | `?width=843` | `?width=400` |
+| Yale Center for British Art | IIIF, 1686px wide | IIIF, 843px | IIIF, 400px |
 
 Notes:
 - AIC's IIIF server caches only certain widths (200, 400, 843, 1686). Stick to those; other sizes can fail under load.
@@ -46,4 +50,5 @@ Notes:
   resize those originals and host them yourself in `public/art/`.
 
 To add a painting: copy an entry in `src/artworks.ts` and fill in the fields from the museum's collection page or API
-(AIC: api.artic.edu, Cleveland: openaccess-api.clevelandart.org, Met: collectionapi.metmuseum.org).
+(AIC: api.artic.edu, Cleveland: openaccess-api.clevelandart.org, Met: collectionapi.metmuseum.org,
+National Gallery: data.ng.ac.uk, YCBA: manifests.collections.yale.edu/ycba/obj/<id>).
