@@ -1,70 +1,8 @@
 import { useEffect, useState } from "react";
 import PuzzlePage, { type Puzzle } from "./PuzzlePage";
 import PencilArrow from "./PencilArrow";
+import { nature, animals, people } from "./artworks";
 
-
-const img = (id: string, w = 1080) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
-
-const featured: Puzzle = { id: "1745245423826-fe925c119ea3", title: "Landscape with Ancient Ruins", source: "Europeana", style: "Classical" };
-
-const puzzles: Puzzle[] = [
-  featured,
-  { id: "1578926375605-eaf7559b1458", title: "Boating on the River", source: "Birmingham Museums Trust", style: "Romantic" },
-  { id: "1685391722227-df9eec0583ec", title: "Mountain Lake", source: "Cleveland Museum of Art", style: "Landscape" },
-  { id: "1705599774385-3e1dbc2cb887", title: "The Distant Peak", source: "Art Institute of Chicago", style: "Landscape" },
-  { id: "1685391843133-0af0d533552a", title: "Pastoral with Cattle", source: "Cleveland Museum of Art", style: "Pastoral" },
-  { id: "1685391723465-7a4434823b2f", title: "River Valley", source: "Cleveland Museum of Art", style: "Landscape" },
-  { id: "1700407413528-5814c40b3ad6", title: "The Wooded Path", source: "Europeana", style: "Dutch Golden Age" },
-  { id: "1683143726190-e78db2954407", title: "Hazy Hills", source: "Te Papa Tongarewa", style: "Tonalist" },
-  { id: "1689191416567-a6db4a507eb7", title: "Along the Country Road", source: "Art Institute of Chicago", style: "Genre" },
-  { id: "1745956408204-2245e006e213", title: "Ruins and Distant Castle", source: "Europeana", style: "Classical" },
-  { id: "1700407415938-1bd94202d99c", title: "Travellers in the Mountains", source: "Europeana", style: "Baroque" },
-  { id: "1753287532432-ba2ec4b449cd", title: "Tranquil River", source: "Europeana", style: "Pastoral" },
-  { id: "1742672889311-9ee1d2e24208", title: "Castle on the Hill", source: "Europeana", style: "Romantic" },
-];
-
-const animals: Puzzle[] = [
-  { id: "1582562124811-c09040d0a901", title: "Cat and Kittens on a Rug", source: "Europeana", style: "Animal" },
-  { id: "1742646895349-93c71c08e693", title: "Two Jays with Berries", source: "Europeana", style: "Animal" },
-  { id: "1752306639740-2345c5442f4f", title: "Resting Lioness", source: "Europeana", style: "Animal" },
-  { id: "1746106585935-438759234929", title: "Rearing White Horse", source: "Europeana", style: "Animal" },
-  { id: "1736184722210-29159428d354", title: "Sleeping Tabby", source: "Art Institute of Chicago", style: "Animal" },
-  { id: "1728848447968-859176aed3bd", title: "Deer by the Forest Stream", source: "The New York Public Library", style: "Animal" },
-  { id: "1735827944545-b4316477f27d", title: "Swans on the Water", source: "Cleveland Museum of Art", style: "Animal" },
-  { id: "1783766400308-b44d2749f46c", title: "The Great Hunt", source: "The Metropolitan Museum of Art", style: "Animal" },
-  { id: "1753289595462-a58707bc6b7b", title: "Woodland Birds", source: "Europeana", style: "Animal" },
-  { id: "1750923310512-fbb44f904b96", title: "Mother Duck and Ducklings", source: "Europeana", style: "Animal" },
-  { id: "1739387137544-1fcd7c4ab501", title: "Porcupines on a Branch", source: "The New York Public Library", style: "Animal" },
-  { id: "1745245423317-cc79ef2a911b", title: "Cows at the Forest Stream", source: "Europeana", style: "Animal" },
-  { id: "1749756431208-f9950935511e", title: "Boar and Hounds", source: "Europeana", style: "Animal" },
-  { id: "1719498482206-661df940253d", title: "Animals in a Mughal Garden", source: "Cleveland Museum of Art", style: "Animal" },
-  { id: "1753289595628-e3732ce60039", title: "Sheep and Goats in the Meadow", source: "Europeana", style: "Animal" },
-  { id: "1752306639389-f1520d98fa8e", title: "Hunting Dogs at Rest", source: "Europeana", style: "Animal" },
-  { id: "1745956408078-d86e7ccaca94", title: "Birds by the River", source: "Europeana", style: "Animal" },
-  { id: "1752306639354-ecf7621922b3", title: "Head of a Scruffy Dog", source: "Europeana", style: "Animal" },
-];
-
-const portraits: Puzzle[] = [
-  { id: "1774885798368-9c94c63426d4", title: "Woman in White in a Flower Garden", source: "Smithsonian", style: "People" },
-  { id: "1781704285952-45ca37a065fa", title: "On the Beach with Sailboats", source: "The Metropolitan Museum of Art", style: "People" },
-  { id: "1774013655619-03f766091ca3", title: "Dancing under the Blossom", source: "Smithsonian", style: "People" },
-  { id: "1781704285944-648405285b7a", title: "Girl with Wildflowers", source: "The Metropolitan Museum of Art", style: "People" },
-  { id: "1763073065060-76d97c485626", title: "Tending the Garden", source: "National Gallery of Art", style: "People" },
-  { id: "1746911051759-e54956c7eeec", title: "Mother and Baby", source: "Cleveland Museum of Art", style: "People" },
-  { id: "1731343887664-e82d73dcefa4", title: "Among the Red Flowers", source: "Te Papa Tongarewa", style: "People" },
-  { id: "1783678394407-205a93449520", title: "A Sunny Day at the Beach", source: "The Metropolitan Museum of Art", style: "People" },
-  { id: "1774885798145-f17c3085ec19", title: "The Garden Archway", source: "Smithsonian", style: "People" },
-  { id: "1750926013572-70561a1fdbab", title: "Woman with Yellow Tulips", source: "Europeana", style: "People" },
-  { id: "1781704285989-a7cf3999dc84", title: "Sunlit Garden", source: "The Metropolitan Museum of Art", style: "People" },
-  { id: "1694158746751-08001e0f9926", title: "Pink Dress by the Sea", source: "Te Papa Tongarewa", style: "People" },
-  { id: "1782249522868-6f21a8231a22", title: "Lady with a Bouquet", source: "The Metropolitan Museum of Art", style: "People" },
-  { id: "1701960126065-7a3f6cd98168", title: "Flower in Her Hair", source: "Cleveland Museum of Art", style: "People" },
-  { id: "1744572361069-6ac7379ef55a", title: "Summer by the Ocean", source: "Europeana", style: "People" },
-  { id: "1775309678987-40a0a6fa44f3", title: "Mother with Two Children", source: "Smithsonian", style: "People" },
-  { id: "1694727505470-30b1797280f1", title: "Holding a Flower", source: "Birmingham Museums Trust", style: "People" },
-  { id: "1689016466253-bea9b1b9d60c", title: "Resting on a Bench", source: "Art Institute of Chicago", style: "People" },
-];
 
 const PER_PAGE = 6;
 const LAYOUTS: Record<number, number[][][]> = {
@@ -81,10 +19,10 @@ const LAYOUTS: Record<number, number[][][]> = {
   ],
 };
 const categories = [
-  { name: "All works", items: [...puzzles, ...animals, ...portraits] },
-  { name: "Nature", items: puzzles },
+  { name: "All works", items: [...nature, ...animals, ...people] },
+  { name: "Nature", items: nature },
   { name: "Animals", items: animals },
-  { name: "People", items: portraits },
+  { name: "People", items: people },
 ];
 
 function Arrow() {
@@ -150,7 +88,7 @@ export default function App() {
     return (
       <PuzzlePage
         puzzle={playing}
-        src={img(playing.id, 1600)}
+        src={playing.image}
         onBack={() => setPlaying(null)}
         onNext={next ? () => setPlaying(next) : undefined}
         themeSwitch={themeSwitch}
@@ -179,7 +117,7 @@ export default function App() {
               aria-pressed={c.name === category}
               onClick={() => { setCategory(c.name); setPage(0); }}
             >
-              <img src={img(c.items[0].id, 400)} alt="" loading="lazy" />
+              <img src={c.items[0].small} alt="" loading="lazy" />
               <span className="spine-label">
                 <svg aria-hidden="true" viewBox="0 0 20 20" className="icon"><path d="M10 4v11m-4.5-4.5L10 15l4.5-4.5" /></svg>
                 {c.name}
@@ -210,8 +148,8 @@ export default function App() {
           <div className="wall-grid" key={`${category}-${page}`} style={n <= 3 ? { gridTemplateRows: "minmax(0, 1fr)" } : undefined}>
             {visible.map((p, i) => (
               <button type="button" key={`${p.id}-${i}`} className="wall-tile" onClick={() => setPlaying(p)} style={{ animationDelay: `${i * 50}ms`, gridColumn: `span ${spanOf(i)}` }}>
-                <img src={img(p.id, 800)} alt={p.title} loading="lazy" />
-                <span className="wall-caption"><strong>{p.title}</strong><span>{p.source}</span></span>
+                <img src={p.thumb} alt={`${p.title} by ${p.artist}`} loading="lazy" />
+                <span className="wall-caption"><strong>{p.title}</strong><span>{p.artist} · {p.museum}</span></span>
               </button>
             ))}
           </div>
@@ -238,11 +176,11 @@ export default function App() {
       {open && (
         <div className="overlay" onMouseDown={() => setOpen(null)}>
           <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" onMouseDown={(e) => e.stopPropagation()}>
-            <img className="sheet-art" src={img(open.id, 1400)} alt={open.title} />
+            <img className="sheet-art" src={open.image} alt={open.title} />
             <div className="sheet-body">
-              <p className="kicker">{open.style}</p>
+              <p className="kicker">{open.artist}</p>
               <h2 id="sheet-title">{open.title}</h2>
-              <p className="sheet-artist">Courtesy of {open.source}</p>
+              <p className="sheet-artist">Courtesy of {open.museum}</p>
               <button type="button" className="cta wide" onClick={() => { setPlaying(open); setOpen(null); }}>Start puzzle <Arrow /></button>
               <button type="button" className="ghost" onClick={() => setOpen(null)}>Close</button>
             </div>

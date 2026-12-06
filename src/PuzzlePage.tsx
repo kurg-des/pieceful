@@ -1,22 +1,21 @@
 import PencilArrow from "./PencilArrow";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
-export type Puzzle = { id: string; title: string; source: string; style: string; artist?: string };
-
-const MUSEUM_URLS: Record<string, string> = {
-  "Europeana": "https://www.europeana.eu",
-  "Cleveland Museum of Art": "https://www.clevelandart.org",
-  "Art Institute of Chicago": "https://www.artic.edu",
-  "Birmingham Museums Trust": "https://www.birminghammuseums.org.uk",
-  "Te Papa Tongarewa": "https://www.tepapa.govt.nz",
-  "National Gallery of Art": "https://www.nga.gov",
-  "The Metropolitan Museum of Art": "https://www.metmuseum.org",
-  "The New York Public Library": "https://digitalcollections.nypl.org",
-  "Boston Public Library": "https://www.bpl.org",
-  "McGill Library": "https://www.mcgill.ca/library",
-  "The Walters Art Museum": "https://art.thewalters.org",
-  "Smithsonian": "https://www.si.edu",
-  "National Historical Museum of Sweden": "https://historiska.se",
+export type Puzzle = {
+  id: string;
+  title: string;
+  artist: string;
+  date: string;
+  /** Museum that holds the painting and serves the image. */
+  museum: string;
+  /** The painting's page in the museum's online collection. */
+  url: string;
+  /** Large image used for the puzzle itself. */
+  image: string;
+  /** Medium image for gallery wall tiles. */
+  thumb: string;
+  /** Small image for the category spines. */
+  small: string;
 };
 
 const BOARD_W = 1280;
@@ -318,13 +317,11 @@ export default function PuzzlePage({ puzzle, src, onBack, onNext, themeSwitch }:
           <span className="play-name">
             <span className="play-title-row">
               <strong>{puzzle.title}</strong>
-              {MUSEUM_URLS[puzzle.source] && (
-                <a className="museum-link" href={MUSEUM_URLS[puzzle.source]} target="_blank" rel="noopener noreferrer" aria-label={`View ${puzzle.title} at ${puzzle.source}`} title={`View at ${puzzle.source}`}>
-                  <svg aria-hidden="true" viewBox="0 0 20 20" className="icon"><path d="M8.5 11.5a3 3 0 0 0 4.2 0l2.6-2.6a3 3 0 0 0-4.2-4.2l-1 1M11.5 8.5a3 3 0 0 0-4.2 0l-2.6 2.6a3 3 0 0 0 4.2 4.2l1-1" /></svg>
-                </a>
-              )}
+              <a className="museum-link" href={puzzle.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${puzzle.title} at ${puzzle.museum}`} title={`View at ${puzzle.museum}`}>
+                <svg aria-hidden="true" viewBox="0 0 20 20" className="icon"><path d="M8.5 11.5a3 3 0 0 0 4.2 0l2.6-2.6a3 3 0 0 0-4.2-4.2l-1 1M11.5 8.5a3 3 0 0 0-4.2 0l-2.6 2.6a3 3 0 0 0 4.2 4.2l1-1" /></svg>
+              </a>
             </span>
-            <span>{puzzle.artist ?? "Unknown artist"} · {puzzle.source}</span>
+            <span>{puzzle.artist}{puzzle.date && `, ${puzzle.date}`} · {puzzle.museum}</span>
           </span>
         </div>
         {themeSwitch}
