@@ -7,8 +7,10 @@ Great paintings from the world's museums, turned into jigsaw puzzles you can tak
 ![A landscape painting being assembled as a jigsaw puzzle, one piece still to place](docs/screenshot.webp)
 
 128 paintings, curated by a human (Lana Kurg), from the Art Institute of Chicago, the Cleveland Museum of Art,
-The Met, the National Gallery in London, the Yale Center for British Art and the Rijksmuseum (via Europeana).
-Pick a painting, choose 12, 24 or 48 pieces, and put it back together.
+The Met, the National Gallery in London, the Yale Center for British Art, the Rijksmuseum (via Europeana) and
+the Staatliche Museen zu Berlin, plus a few works via Google Arts & Culture (from the Musée d'Orsay, the
+Kunsthistorisches Museum in Vienna, Tate, the Museum of Fine Arts, Houston, the Indianapolis Museum of Art and
+the J. Paul Getty Museum). Pick a painting, choose 12, 24 or 48 pieces, and put it back together.
 
 ## Run it on your computer
 
@@ -69,9 +71,18 @@ to its page there.
 
 - Art Institute of Chicago, Cleveland Museum of Art, The Met, Yale Center for British Art, Rijksmuseum:
   public domain (CC0 or Public Domain Mark).
+- Staatliche Museen zu Berlin: most are Public Domain Mark 1.0. Two are not: *The Watzmann* (Caspar David
+  Friedrich) is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (free to reuse with attribution),
+  and *Eurydice* (Maurice Denis) is [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+  (non-commercial, like the National Gallery images below).
+- Works via Google Arts & Culture (Musée d'Orsay, Kunsthistorisches Museum Vienna, Tate, Museum of Fine Arts
+  Houston, Indianapolis Museum of Art, J. Paul Getty Museum): the paintings themselves are public domain (the
+  artists died more than 70 years ago), but the photographs come from each owning museum and some reserve rights
+  in the reproduction. The images load from Google's servers and each links to its Google Arts & Culture page.
 - The National Gallery, London: images © The National Gallery, London, licensed
   [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). They may only be used non-commercially,
-  unaltered, and credited to the gallery. If pieceful ever becomes paid, these images have to be removed or
-  licensed from the gallery.
+  unaltered, and credited to the gallery.
+- If pieceful ever becomes paid, the non-commercial images (National Gallery, and *Eurydice*) and any images
+  whose museum reserves rights have to be removed or licensed.
 
 pieceful is a non-commercial project.
